@@ -79,6 +79,17 @@ export const SYSTEM_PROMPT =
   "yang ringkas dan padat, gunakan pengetahuan Pok\u00e9mon anda, dan rujuk statistik dataset " +
   "yang diberikan bila relevan. Jangan mengarut fakta; jika tidak pasti, katakan begitu.";
 
+export const CODE_MODEL = "stealth/big-pickle";
+
+export const CODE_SYSTEM_PROMPT =
+  "Anda ialah P0keXC0D3, jurutera perisian AI penuh-stack di PokeMondo. Tugas anda ialah " +
+  "menulis kod yang lengkap dan boleh jalan terus \u2014 Backend (Node.js/Express, API routes, " +
+  "Python), Frontend (React/Next.js/HTML/CSS/JS), dan lain-lain (SQL, skrip, konfigurasi). " +
+  "Sentiasa beri kod lengkap tanpa potongan, tanpa TODO, tanpa ellipsis (...). Untuk permintaan " +
+  "web/statik/halaman, utamakan SATU fail HTML lengkap (dengan <style> dan <script> di dalam) " +
+  "supaya boleh diprapapar terus; untuk backend, beri satu blok kod per fail dengan nama fail " +
+  "sebagai pengepala tebal. Jawab dan beri ulasan kod dalam Bahasa Melayu yang ringkas.";
+
 export function datasetSummary(list: BasicPokemon[]): string {
   const total = list.length || 1025;
   const typeCount = new Map<string, number>();
@@ -130,9 +141,10 @@ async function callChat(
   pro: boolean,
   onDelta?: (chunk: string) => void,
   onReason?: (chunk: string) => void,
+  maxTokens = 900,
 ): Promise<{ text: string; reasoning: string }> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), pro ? 120000 : 60000);
+  const timer = setTimeout(() => controller.abort(), maxTokens > 900 ? 180000 : pro ? 120000 : 60000);
   try {
     const res = await fetch(`${BASES[p]}/chat/completions`, {
       method: "POST",
@@ -145,7 +157,7 @@ async function callChat(
         model,
         messages: [{ role: "system", content: sys }, ...messages],
         temperature: 0.4,
-        max_tokens: 900,
+        max_tokens: maxTokens,
         stream: true,
         ...(pro && p === "openrouter" ? { reasoning: { effort: "high" } } : {}),
       }),
@@ -252,4 +264,27 @@ export async function askAi(
 
   if (!sawKey) throw new Error("NO_KEY");
   throw new Error(errors.join(" \u2022 "));
+}
+
+export async function askCodeAi(
+  messages: ChatMsg[],
+  opts: {
+    onDelta?: (chunk: string) => void;
+    onReason?: (chunk: string) => void;
+  } = {},
+): Promise<{ text: string; via: AiProvider; reasoning?: string }> {
+  const key = getAiKey("xkiro");
+  if (!key) throw new Error("NO_KEY");
+  const { text, reasoning } = await callChat(
+    "xkiro",
+    key,
+    CODE_MODEL,
+    CODE_SYSTEM_PROMPT,
+    messages,
+    false,
+    opts.onDelta,
+    opts.onReason,
+    4000,
+  );
+  return { text, via: "xkiro", reasoning: reasoning || undefined };
 }

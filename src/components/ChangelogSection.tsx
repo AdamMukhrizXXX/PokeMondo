@@ -27,6 +27,7 @@ const ENTRIES: Entry[] = [
       "Ikon PokeQwen Code-Plus lebih berwarna dan hidup — Pokeball berayun + ikon kod berdenyut, halo pelangi berputar dan kilauan berkelip (Live Motion), dengan sokongan kurangkan-gerakan",
       "Skill AI baharu dalam PokeXCode — cip berwarna berkilau (Unslop AI, UI/UX Pro Max, Finds Skill by VercelLab, Backend & API Pro, Kod Bersih + Prestasi, Responsif Penuh) yang diikuti benar oleh model semasa menghasilkan kod",
       "Butang Preview Web dalam P0keXC0D3 — prapapar kod web terus dalam pop up sand-boxed (iframe selamat) atau buka dalam tab baharu, dengan prapapar ikut mesej",
+      "Blok kod dalam P0keXC0D3 kini dipaparkan dalam kotak hitam gaya editor (pengepala bahasa, butang Salin, skrol) dan Preview Web dikesan secara automatik secara semulajadi — panel pratonton langsung muncul sendiri dengan bingkai gradien beranimasi selepas jawapan selesai",
       "Pembaikan teliti ikon PokeX yang kadang-kadang hilang — punca: id gradien SVG pendua apabila ikon dirender beberapa kali serentak; setiap ikon kini mempunyai id unik (useId) supaya sentiasa dilukis dengan betul",
     ],
   },

@@ -31,6 +31,7 @@ const ENTRIES: Entry[] = [
       "UI PokeX & PokeXCode direka semula mengikut gaya chat moden (DeepSeek / ChatGPT / Gemini): jawapan AI teks terbuka lebar, gelembung pengguna di kanan, komposer pil terapung dengan auto-membesar dan cahaya fokus, semuanya lebih besar & panjang memenuhi halaman tanpa skrol — kad kini penuh skrin dan kandungan panjang skrol di dalam kad)",
       "Blok kod dalam P0keXC0D3 kini dipaparkan dalam kotak hitam gaya editor (pengepala bahasa, butang Salin, skrol) dan Preview Web dikesan secara automatik secara semulajadi — panel pratonton langsung muncul sendiri dengan bingkai gradien beranimasi selepas jawapan selesai",
       "Pembaikan teliti ikon PokeX yang kadang-kadang hilang — punca: id gradien SVG pendua apabila ikon dirender beberapa kali serentak; setiap ikon kini mempunyai id unik (useId) supaya sentiasa dilukis dengan betul",
+      "Pembaikan bug UI PokeX & PokeXCode selepas reka bentuk semula — mesej ralat pulih bergaya (bingkai + latar merah), blok Analisis & Pro Thinking serta bar cadangan tidak lagi dimampit menjadi lempeng (shrink-0), panel sembang kembali berkedepalan (rounded-2rem, border, bayang, latar lembut) tetapi masih penuh skrin gaya ChatGPT, dan skrin kosong dipusatkan semula",
     ],
   },
   {

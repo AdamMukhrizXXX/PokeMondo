@@ -579,8 +579,11 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
       ) : tab === "code" ? (
         <PokeXCode />
       ) : (
-        <div className="anim-rise mt-2 flex min-h-0 flex-1 flex-col">
-          <div className="flex shrink-0 items-center gap-2.5 px-2 pb-1 pt-2">
+        <div
+          className="anim-rise mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2rem] border border-outline-variant/70 shadow-e2"
+          style={{ background: "color-mix(in srgb, var(--md-surface-container-low) 72%, transparent)" }}
+        >
+          <div className="flex shrink-0 items-center gap-2.5 px-3 pb-1 pt-3">
             <XMark size={20} />
             <p className="font-display text-base font-extrabold text-on-surface">{tr("px.chatTitle")}</p>
             <span className="ml-auto rounded-full bg-secondary-container px-3 py-1 text-[11px] font-bold text-on-secondary-container">
@@ -588,18 +591,18 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             </span>
           </div>
 
-          <div className="mx-auto w-full max-w-3xl px-4 pt-3 sm:px-6">
+          <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pt-3 sm:px-6">
             <button
               type="button"
               data-sfx="click"
               onClick={() => void request("Analisis keseluruhan set 1,025 Pokémon berdasarkan statistik dataset yang diberikan — ringkaskan penemuan utama dalam poin: taburan jenis, taburan generasi, dan gabungan dwi-jenis paling menonjol.")}
               disabled={busy || list.length === 0}
-              className="h-12 w-full rounded-full bg-primary font-display text-[15px] font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40"
+              className="h-10 w-full rounded-full bg-primary font-display text-[13px] font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40"
             >
               Analisis Semua Pokémon (1,025)
             </button>
 
-            <div className="mt-3 flex items-center gap-2.5 rounded-2xl border border-outline-variant/70 bg-surface-container/60 px-3.5 py-2.5">
+            <div className="mt-2 flex items-center gap-2.5 rounded-2xl border border-outline-variant/70 bg-surface-container/60 px-3.5 py-2">
               <button
                 type="button"
                 data-sfx="toggle-on"
@@ -635,9 +638,9 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
           </div>
 
           <div ref={scrollRef} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pt-3 sm:px-6">
-            <div className="mx-auto w-full max-w-3xl">
+            <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col">
             {msgs.length === 0 && !busy && (
-              <div className="flex h-full flex-col items-center justify-center gap-2 py-8 text-center">
+              <div className="my-auto flex flex-col items-center justify-center gap-2 py-8 text-center">
                 <span className="grid size-12 place-items-center rounded-full bg-surface-container">
                   <XMark size={26} />
                 </span>
@@ -672,7 +675,9 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
                     className={`whitespace-pre-wrap leading-7 ${
                       m.role === "user"
                         ? "rounded-3xl px-5 py-3 text-[15px] text-on-primary shadow-e1"
-                        : "px-1 text-[15px] text-on-surface"
+                        : m.error
+                          ? "rounded-2xl border bg-error-container/60 px-4 py-3 text-[14px] text-on-error-container"
+                          : "px-1 text-[15px] text-on-surface"
                     }`}
                     style={
                       m.error
@@ -778,7 +783,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             </div>
           </div>
 
-          <div className="no-scrollbar mx-auto flex w-full max-w-3xl gap-1.5 overflow-x-auto px-4 pb-2 pt-1 sm:px-6">
+          <div className="no-scrollbar mx-auto flex w-full max-w-3xl shrink-0 gap-1.5 overflow-x-auto px-4 pb-2 pt-1 sm:px-6">
             {PRESETS.map((p) => (
               <button
                 key={p}

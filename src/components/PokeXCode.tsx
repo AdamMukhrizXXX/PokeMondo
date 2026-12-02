@@ -179,7 +179,10 @@ export default function PokeXCode() {
   };
 
   return (
-    <div className="anim-rise mt-2 flex min-h-0 flex-1 flex-col">
+    <div
+      className="anim-rise mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2rem] border border-outline-variant/70 shadow-e2"
+      style={{ background: "color-mix(in srgb, var(--md-surface-container-low) 72%, transparent)" }}
+    >
       {/* Pengepala */}
       <div className="flex shrink-0 flex-wrap items-center gap-3 p-4 pb-2">
         <span aria-hidden className="pkc-orb relative grid size-12 shrink-0 place-items-center rounded-2xl shadow-e1">

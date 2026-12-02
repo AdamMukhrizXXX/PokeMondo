@@ -81,6 +81,9 @@ export const SYSTEM_PROMPT =
 
 export const CODE_MODEL = "stealth/big-pickle";
 
+// Nama paparan sahaja — API masih menghantar CODE_MODEL (stealth/big-pickle) yang sama.
+export const CODE_MODEL_LABEL = "PokeCode-Pro 1V4";
+
 export const CODE_SYSTEM_PROMPT =
   "Anda ialah P0keXC0D3, jurutera perisian AI penuh-stack di PokeMondo. Tugas anda ialah " +
   "menulis kod yang lengkap dan boleh jalan terus \u2014 Backend (Node.js/Express, API routes, " +

@@ -28,10 +28,10 @@ const ENTRIES: Entry[] = [
       "Skill AI baharu dalam PokeXCode — cip berwarna berkilau (Unslop AI, UI/UX Pro Max, Finds Skill by VercelLab, Backend & API Pro, Kod Bersih + Prestasi, Responsif Penuh) yang diikuti benar oleh model semasa menghasilkan kod",
       "Butang Preview Web dalam P0keXC0D3 — prapapar kod web terus dalam pop up sand-boxed (iframe selamat) atau buka dalam tab baharu, dengan prapapar ikut mesej",
       "Halaman baharu Ulasan & Rating di /ulasan — pengunjung boleh memberi ulasan & rating bintang secara masa nyata (bersegerak setiap 4 saat) dan dilihat oleh semua orang termasuk pemilik, dengan ringkasan purata & agihan bintang yang dikira langsung",
-      "UI PokeX & PokeXCode direka semula mengikut gaya chat moden (DeepSeek / ChatGPT / Gemini): jawapan AI teks terbuka lebar, gelembung pengguna di kanan, komposer pil terapung dengan auto-membesar dan cahaya fokus, semuanya lebih besar & panjang memenuhi halaman tanpa skrol — kad kini penuh skrin dan kandungan panjang skrol di dalam kad)",
+      "UI PokeX & PokeXCode dikembalikan kepada gaya asal yang besar dan penuh skrin (kad berkedepalan dengan bayang, skrol di dalam kad sahaja) mengikut maklum balas pengguna selepas percubaan gaya chat moden",
       "Blok kod dalam P0keXC0D3 kini dipaparkan dalam kotak hitam gaya editor (pengepala bahasa, butang Salin, skrol) dan Preview Web dikesan secara automatik secara semulajadi — panel pratonton langsung muncul sendiri dengan bingkai gradien beranimasi selepas jawapan selesai",
       "Pembaikan teliti ikon PokeX yang kadang-kadang hilang — punca: id gradien SVG pendua apabila ikon dirender beberapa kali serentak; setiap ikon kini mempunyai id unik (useId) supaya sentiasa dilukis dengan betul",
-      "Pembaikan bug UI PokeX & PokeXCode selepas reka bentuk semula — mesej ralat pulih bergaya (bingkai + latar merah), blok Analisis & Pro Thinking serta bar cadangan tidak lagi dimampit menjadi lempeng (shrink-0), panel sembang kembali berkedepalan (rounded-2rem, border, bayang, latar lembut) tetapi masih penuh skrin gaya ChatGPT, dan skrin kosong dipusatkan semula",
+      "Pembaikan bug UI PokeX & PokeXCode — kandungan tidak lagi terhimpit sehingga tulisan sukar dibaca; semua teks, butang dan kad dipaparkan penuh dengan jelas dalam susun atur asal",
     ],
   },
   {

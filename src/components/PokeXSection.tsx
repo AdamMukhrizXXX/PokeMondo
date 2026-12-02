@@ -580,29 +580,34 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
         <PokeXCode />
       ) : (
         <div
-          className="anim-rise mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2rem] border border-outline-variant/70 shadow-e2"
-          style={{ background: "color-mix(in srgb, var(--md-surface-container-low) 72%, transparent)" }}
+          className="pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3"
+          style={{ background: "var(--md-surface-container-low)", animationDelay: "0.18s" }}
+          onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty("--spot-x", `${((e.clientX - r.left) / r.width) * 100}%`);
+            e.currentTarget.style.setProperty("--spot-y", `${((e.clientY - r.top) / r.height) * 100}%`);
+          }}
         >
-          <div className="flex shrink-0 items-center gap-2.5 px-3 pb-1 pt-3">
-            <XMark size={20} />
-            <p className="font-display text-base font-extrabold text-on-surface">{tr("px.chatTitle")}</p>
-            <span className="ml-auto rounded-full bg-secondary-container px-3 py-1 text-[11px] font-bold text-on-secondary-container">
+          <div className="flex shrink-0 items-center gap-2.5 border-b border-outline-variant/60 px-5 py-3">
+            <XMark size={18} />
+            <p className="font-display text-sm font-extrabold text-on-surface">{tr("px.chatTitle")}</p>
+            <span className="ml-auto rounded-full bg-secondary-container px-2.5 py-1 text-[10px] font-bold text-on-secondary-container">
               {PROVIDERS[getAiProvider()].label}
             </span>
           </div>
 
-          <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pt-3 sm:px-6">
+          <div className="px-5 pt-4">
             <button
               type="button"
               data-sfx="click"
               onClick={() => void request("Analisis keseluruhan set 1,025 Pokémon berdasarkan statistik dataset yang diberikan — ringkaskan penemuan utama dalam poin: taburan jenis, taburan generasi, dan gabungan dwi-jenis paling menonjol.")}
               disabled={busy || list.length === 0}
-              className="h-10 w-full rounded-full bg-primary font-display text-[13px] font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40"
+              className="h-11 w-full rounded-full bg-primary font-display text-sm font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40"
             >
               Analisis Semua Pokémon (1,025)
             </button>
 
-            <div className="mt-2 flex items-center gap-2.5 rounded-2xl border border-outline-variant/70 bg-surface-container/60 px-3.5 py-2">
+            <div className="mt-3 flex items-center gap-2.5 rounded-2xl border border-outline-variant/70 bg-surface-container/60 px-3.5 py-2.5">
               <button
                 type="button"
                 data-sfx="toggle-on"
@@ -637,14 +642,17 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             </div>
           </div>
 
-          <div ref={scrollRef} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pt-3 sm:px-6">
-            <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col">
+          <div
+            ref={scrollRef}
+            className="no-scrollbar flex-1 overflow-y-auto px-5 pt-3"
+            style={{ minHeight: "12rem" }}
+          >
             {msgs.length === 0 && !busy && (
-              <div className="my-auto flex flex-col items-center justify-center gap-2 py-8 text-center">
+              <div className="flex h-full flex-col items-center justify-center gap-2 py-8 text-center">
                 <span className="grid size-12 place-items-center rounded-full bg-surface-container">
                   <XMark size={26} />
                 </span>
-                <p className="max-w-md text-sm leading-relaxed text-on-surface-variant">
+                <p className="max-w-sm text-xs leading-relaxed text-on-surface-variant">
                   Tanya apa sahaja tentang Pokémon — statistik Pokédex (jenis, generasi, dwi-jenis)
                   dihantar bersama setiap soalan sebagai konteks.
                 </p>
@@ -653,31 +661,29 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             {msgs.map((m, i) => (
               <div
                 key={i}
-                className={`mb-4 flex items-end gap-2.5 ${
+                className={`mb-3 flex items-end gap-2 ${
                   m.role === "user" ? "justify-end" : "justify-start"
                 }`}
               >
                 {m.role === "assistant" && (
                   <span
                     aria-hidden
-                    className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-container-high shadow-e1"
+                    className="grid size-7 shrink-0 place-items-center rounded-full bg-surface-container-high shadow-e1"
                   >
-                    <XMark size={17} />
+                    <XMark size={15} />
                   </span>
                 )}
                 <div
-                  className={`flex min-w-0 flex-1 flex-col ${
+                  className={`flex max-w-[88%] flex-col ${
                     m.role === "user" ? "items-end" : "items-start"
                   }`}
                 >
                   <p
                     role={m.error ? "alert" : undefined}
-                    className={`whitespace-pre-wrap leading-7 ${
+                    className={`whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed shadow-e1 ${
                       m.role === "user"
-                        ? "rounded-3xl px-5 py-3 text-[15px] text-on-primary shadow-e1"
-                        : m.error
-                          ? "rounded-2xl border bg-error-container/60 px-4 py-3 text-[14px] text-on-error-container"
-                          : "px-1 text-[15px] text-on-surface"
+                        ? "text-on-primary"
+                        : "border border-outline-variant bg-surface-container text-on-surface"
                     }`}
                     style={
                       m.error
@@ -717,7 +723,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
                 </span>
                 <div className="flex max-w-[88%] flex-col items-start">
                   {live.content && (
-                    <p className="pokex-caret whitespace-pre-wrap px-1 text-[15px] leading-7 text-on-surface">
+                    <p className="pokex-caret whitespace-pre-wrap rounded-2xl border border-outline-variant bg-surface-container px-4 py-2.5 text-[13px] leading-relaxed text-on-surface shadow-e1">
                       {renderRich(live.content)}
                     </p>
                   )}
@@ -780,10 +786,9 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
                 </div>
               </div>
             )}
-            </div>
           </div>
 
-          <div className="no-scrollbar mx-auto flex w-full max-w-3xl shrink-0 gap-1.5 overflow-x-auto px-4 pb-2 pt-1 sm:px-6">
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-5 pb-2 pt-1">
             {PRESETS.map((p) => (
               <button
                 key={p}
@@ -798,55 +803,43 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             ))}
           </div>
 
-          <div className="shrink-0 px-4 pb-4 pt-1 sm:px-6">
-            <div className="mx-auto w-full max-w-3xl">
-              <div className="pkc-composer flex items-end gap-2 rounded-[1.75rem] border border-outline-variant/70 bg-surface-container px-4 py-2 shadow-e3 transition-colors focus-within:border-primary/60">
-                <textarea
-                  value={input}
-                  onChange={(e) => {
-                    setInput(e.target.value);
-                    const el = e.target as HTMLTextAreaElement;
-                    el.style.height = "auto";
-                    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      void request(input.trim());
-                    }
-                  }}
-                  placeholder="Tanya… cth. jenis terkuat Gen 5?"
-                  rows={1}
-                  aria-label="Soalan untuk PokeX"
-                  className="max-h-40 min-h-11 flex-1 resize-none bg-transparent py-2.5 text-[15px] leading-6 text-on-surface outline-none placeholder:text-on-surface-variant/70"
-                />
-                <button
-                  type="button"
-                  data-sfx="click"
-                  onClick={() => void request(input.trim())}
-                  disabled={busy || input.trim().length === 0}
-                  aria-label={tr("px.send")}
-                  className="mb-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-primary text-on-primary transition-transform active:scale-90 disabled:opacity-40"
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    <path d="M12 19V5m0 0-6 6m6-6 6 6" />
-                  </svg>
-                </button>
-              </div>
-              <p className="mt-1.5 text-center text-[10px] font-medium text-on-surface-variant/70">
-                PokeX boleh membuat kesilapan — semak semula maklumat penting.
-              </p>
-            </div>
+          <div className="flex items-end gap-2 px-5 pb-5 pt-1">
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  void request(input.trim());
+                }
+              }}
+              placeholder="Tanya… cth. jenis terkuat Gen 5?"
+              rows={1}
+              aria-label="Soalan untuk PokeX"
+              className="max-h-24 min-h-11 flex-1 resize-y rounded-2xl border border-outline-variant bg-surface-container px-4 py-2.5 text-sm text-on-surface outline-none transition-colors focus:border-primary"
+            />
+            <button
+              type="button"
+              data-sfx="click"
+              onClick={() => void request(input.trim())}
+              disabled={busy || input.trim().length === 0}
+              aria-label={tr("px.send")}
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-on-primary transition-transform active:scale-90 disabled:opacity-40"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <path d="M4 12h15m0 0-6-6m6 6-6 6" />
+              </svg>
+            </button>
           </div>
         </div>
       )}

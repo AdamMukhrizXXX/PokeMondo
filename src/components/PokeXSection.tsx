@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { BasicPokemon } from "../lib/pokemon";
 import {
+  CODE_MODEL_LABEL,
   askAi,
   datasetSummary,
   getAiKey,
@@ -484,6 +485,41 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             >
               Padam
             </button>
+          </div>
+
+          {/* Model khas PokeXCode — khusus untuk P0keXC0D3 sahaja, bukan untuk PokeX sembang */}
+          <div
+            className="mt-5 rounded-2xl border border-outline-variant/70 p-4"
+            style={{ background: "linear-gradient(135deg, color-mix(in srgb, #a855f7 9%, transparent), color-mix(in srgb, #0ea5e9 7%, transparent))" }}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden
+                className="grid size-6 shrink-0 place-items-center rounded-lg"
+                style={{ background: "linear-gradient(135deg, #a855f7, #6366f1)" }}
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M9 7.5 4.5 12 9 16.5M15 7.5 19.5 12 15 16.5" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <p className="font-display text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+                Model PokeXCode
+              </p>
+              <span className="ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-display text-[10px] font-bold text-white" style={{ background: "linear-gradient(120deg, #a855f7, #6366f1)" }}>
+                Khusus PokeXCode
+              </span>
+            </div>
+            <input
+              value={CODE_MODEL_LABEL}
+              readOnly
+              aria-label="Model PokeXCode"
+              className="mt-2.5 h-10 w-full rounded-xl border border-outline-variant bg-surface-container px-3 font-mono text-xs font-bold text-on-surface outline-none"
+            />
+            <p className="mt-2 text-[11px] leading-relaxed text-on-surface-variant">
+              Model ini <b>khusus untuk PokeXCode (P0keXC0D3) sahaja</b> — PokeX sembang tidak boleh
+              menggunakannya dan ia tidak menyertai auto-detect / sandaran automatik penyedia. Kunci
+              xKiro yang disimpan di atas turut digunakan oleh PokeXCode.
+            </p>
           </div>
 
           <div className="mt-5 rounded-2xl border border-outline-variant/70 bg-surface-container/60 p-4">

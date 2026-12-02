@@ -79,10 +79,12 @@ export const SYSTEM_PROMPT =
   "yang ringkas dan padat, gunakan pengetahuan Pok\u00e9mon anda, dan rujuk statistik dataset " +
   "yang diberikan bila relevan. Jangan mengarut fakta; jika tidak pasti, katakan begitu.";
 
-export const CODE_MODEL = "stealth/big-pickle";
+export const CODE_MODEL = "qwen/qwen3-coder-plus:free";
 
-// Nama paparan sahaja — API masih menghantar CODE_MODEL (stealth/big-pickle) yang sama.
-export const CODE_MODEL_LABEL = "PokeCode-Pro 1V4";
+// Nama paparan sahaja — API masih menghantar CODE_MODEL yang sama.
+// Model ini KHUSUS untuk PokeXCode (P0keXC0D3) sahaja — PokeX sembang tidak menggunakannya
+// dan tiada auto-detect / sandaran automatik.
+export const CODE_MODEL_LABEL = "PokeQwen Code-Plus";
 
 export const CODE_SYSTEM_PROMPT =
   "Anda ialah P0keXC0D3, jurutera perisian AI penuh-stack di PokeMondo. Tugas anda ialah " +

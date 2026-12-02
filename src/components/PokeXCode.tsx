@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { askCodeAi, getAiKey } from "../lib/ai";
+import { askCodeAi, CODE_MODEL_LABEL, getAiKey } from "../lib/ai";
 import { playUiSfx } from "../lib/sound";
 
 type Msg = { role: "user" | "assistant"; content: string; error?: boolean };
@@ -130,20 +130,43 @@ export default function PokeXCode() {
     >
       {/* Pengepala */}
       <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-outline-variant/60 p-5 pb-4">
-        <span
-          aria-hidden
-          className="grid size-11 shrink-0 place-items-center rounded-2xl shadow-e1"
-          style={{ background: "linear-gradient(135deg, #a855f7, #6366f1)" }}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-            <path
-              d="M9 7.5 4.5 12 9 16.5M15 7.5 19.5 12 15 16.5"
-              stroke="#ffffff"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+        <span aria-hidden className="pkc-orb relative grid size-12 shrink-0 place-items-center rounded-2xl shadow-e1">
+          <span className="pkc-halo" />
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="pkc-art">
+            <defs>
+              <linearGradient id="pkc-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ff5f6d" />
+                <stop offset="0.55" stopColor="#ff9800" />
+                <stop offset="1" stopColor="#ffc531" />
+              </linearGradient>
+              <linearGradient id="pkc-code" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#7dd3fc" />
+                <stop offset="1" stopColor="#c4b5fd" />
+              </linearGradient>
+            </defs>
+            {/* Pokeball — berayun hidup */}
+            <g className="pkc-ball">
+              <circle cx="11.5" cy="20.5" r="7.7" fill="#f8fbff" />
+              <path d="M3.8 20.5a7.7 7.7 0 0 1 15.4 0Z" fill="url(#pkc-top)" />
+              <path d="M3.8 20.5h15.4" stroke="#1e293b" strokeOpacity="0.6" strokeWidth="1.5" />
+              <circle cx="11.5" cy="20.5" r="7.7" stroke="#1e293b" strokeOpacity="0.6" strokeWidth="1.4" fill="none" />
+              <circle cx="11.5" cy="20.5" r="2.5" fill="#ffffff" stroke="#1e293b" strokeOpacity="0.6" strokeWidth="1.3" />
+              <circle cx="11.5" cy="20.5" r="1" fill="url(#pkc-top)" />
+            </g>
+            {/* Ikon kod </> — berdenyut hidup */}
+            <g className="pkc-code">
+              <path
+                d="M22.4 6.4 19.4 9.6l3 3.2M28.4 6.4l3 3.2-3 3.2"
+                stroke="url(#pkc-code)"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path d="M26.1 4.9 24.6 14.3" stroke="#e879f9" strokeWidth="1.7" strokeLinecap="round" />
+            </g>
           </svg>
+          <i className="pkc-spark pkc-spark-a" />
+          <i className="pkc-spark pkc-spark-b" />
         </span>
         <div className="min-w-0">
           <h2 className="font-display text-lg font-extrabold tracking-tight text-on-surface sm:text-xl">
@@ -155,7 +178,7 @@ export default function PokeXCode() {
             </span>
           </h2>
           <p className="text-[11px] leading-snug text-on-surface-variant">
-            ChatAI penjana kod Backend / Frontend &amp; lain-lain — API xKiro · model stealth/big-pickle
+            ChatAI penjana kod Backend / Frontend &amp; lain-lain — API xKiro · model {CODE_MODEL_LABEL}
           </p>
         </div>
         <button

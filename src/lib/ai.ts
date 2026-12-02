@@ -93,7 +93,26 @@ export const CODE_SYSTEM_PROMPT =
   "Sentiasa beri kod lengkap tanpa potongan, tanpa TODO, tanpa ellipsis (...). Untuk permintaan " +
   "web/statik/halaman, utamakan SATU fail HTML lengkap (dengan <style> dan <script> di dalam) " +
   "supaya boleh diprapapar terus; untuk backend, beri satu blok kod per fail dengan nama fail " +
-  "sebagai pengepala tebal. Jawab dan beri ulasan kod dalam Bahasa Melayu yang ringkas.";
+  "sebagai pengepala tebal. Jawab dan beri ulasan kod dalam Bahasa Melayu yang ringkas.\n\n" +
+  "Skill AI anda (ikut semua semasa menghasilkan kod):\n" +
+  "1. Unslop AI \u2014 hasil mesti bebas daripada 'AI slop': tiada reka bentuk generik dan klise, " +
+  "tiada emoji berlebihan, tiada teks kosong tanpa makna; hasil mesti unik, bermakna dan kemas.\n" +
+  "2. UI/UX Pro Max \u2014 antara muka tahap profesional maksimum: hierarki visual jelas, spacing " +
+  "konsisten, taipografi dan warna mantap, animasi halus bermakna, responsif penuh dan aksesibel.\n" +
+  "3. Finds Skill by VercelLab \u2014 gunakan corak dan komponen moden gaya Vercel/shadcn/ui " +
+  "(layout grid, dark-mode ready, micro-interactions, kekemasan produksi).\n" +
+  "4. Lain-lain \u2014 kod bersih, nama pemboleh ubah jelas, pengendalian ralat selamat, prestasi " +
+  "baik dan sedia produksi.";
+
+// Senarai Skill AI yang dipaparkan dalam PokeXCode (diisytiharkan dalam CODE_SYSTEM_PROMPT).
+export const CODE_SKILLS: { icon: string; label: string; desc: string }[] = [
+  { icon: "\u2728", label: "Unslop AI", desc: "Bebas reka bentuk generik & klise" },
+  { icon: "\ud83c\udfa8\ufe0f", label: "UI/UX Pro Max", desc: "Antara muka tahap profesional" },
+  { icon: "\u25b2\ufe0f", label: "Finds Skill by VercelLab", desc: "Corak moden gaya Vercel/shadcn" },
+  { icon: "\u2699\ufe0f", label: "Backend & API Pro", desc: "REST, CRUD, skrip, SQL" },
+  { icon: "\ud83e\ude9b", label: "Kod Bersih + Prestasi", desc: "Nama jelas, ralat selamat" },
+  { icon: "\ud83d\udcf1", label: "Responsif Penuh", desc: "Licin dari telefon ke desktop" },
+];
 
 export function datasetSummary(list: BasicPokemon[]): string {
   const total = list.length || 1025;

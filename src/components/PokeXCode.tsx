@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { askCodeAi, CODE_MODEL_LABEL, getAiKey } from "../lib/ai";
+import { askCodeAi, CODE_MODEL_LABEL, CODE_SKILLS, getAiKey } from "../lib/ai";
 import { playUiSfx } from "../lib/sound";
 
 type Msg = { role: "user" | "assistant"; content: string; error?: boolean };
@@ -14,6 +14,16 @@ const PRESETS = [
 ] as const;
 
 const esc = (s: string) => s.replace(/<\/script/gi, "<\\/script");
+
+// Warna gradien bagi setiap cip Skill AI (berkitaran mengikut bilangan skill).
+const SKILL_BG = [
+  "linear-gradient(120deg, #f43f5e, #f97316)",
+  "linear-gradient(120deg, #a855f7, #6366f1)",
+  "linear-gradient(120deg, #0ea5e9, #6366f1)",
+  "linear-gradient(120deg, #10b981, #0ea5e9)",
+  "linear-gradient(120deg, #ffc531, #f97316)",
+  "linear-gradient(120deg, #22d3ee, #10b981)",
+];
 
 function buildPreviewDoc(text: string): string | null {
   const blocks = [...text.matchAll(/```(\w+)?[ \t]*\n([\s\S]*?)```/g)].map((m) => ({
@@ -208,6 +218,24 @@ export default function PokeXCode() {
               Saya P0keXC0D3 — hantar permintaan kod dan saya akan tulis kod lengkap yang boleh
               jalan terus. Gunakan butang <b>Preview Web</b> untuk prapapar hasil web secara langsung.
             </p>
+            <div className="mt-5">
+              <p className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-on-surface-variant">
+                Skill AI
+              </p>
+              <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                {CODE_SKILLS.map((sk, i) => (
+                  <span
+                    key={sk.label}
+                    title={sk.desc}
+                    className="pkc-skill anim-rise inline-flex cursor-default items-center gap-1.5 rounded-full px-3 py-1.5 font-display text-[11px] font-bold text-white shadow-e1 transition-transform hover:scale-105"
+                    style={{ background: SKILL_BG[i % SKILL_BG.length], animationDelay: `${0.06 * i + 0.05}s` }}
+                  >
+                    <span aria-hidden>{sk.icon}</span>
+                    {sk.label}
+                  </span>
+                ))}
+              </div>
+            </div>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {PRESETS.map((p) => (
                 <button

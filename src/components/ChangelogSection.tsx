@@ -25,6 +25,7 @@ const ENTRIES: Entry[] = [
       "Menu samping baharu “Sumber Muzik” (diterjemah 20 bahasa)",
       "ChatAI baharu P0keXC0D3 dalam halaman PokeX (tab khas) — jurutera kod penuh-stack untuk menulis kod Backend, Frontend dan lain-lain melalui API xKiro, model PokeQwen Code-Plus (qwen/qwen3-coder-plus:free — khusus untuk PokeXCode sahaja, tidak boleh digunakan oleh PokeX dan tiada auto-detect)",
       "Ikon PokeQwen Code-Plus lebih berwarna dan hidup — Pokeball berayun + ikon kod berdenyut, halo pelangi berputar dan kilauan berkelip (Live Motion), dengan sokongan kurangkan-gerakan",
+      "Skill AI baharu dalam PokeXCode — cip berwarna berkilau (Unslop AI, UI/UX Pro Max, Finds Skill by VercelLab, Backend & API Pro, Kod Bersih + Prestasi, Responsif Penuh) yang diikuti benar oleh model semasa menghasilkan kod",
       "Butang Preview Web dalam P0keXC0D3 — prapapar kod web terus dalam pop up sand-boxed (iframe selamat) atau buka dalam tab baharu, dengan prapapar ikut mesej",
       "Pembaikan teliti ikon PokeX yang kadang-kadang hilang — punca: id gradien SVG pendua apabila ikon dirender beberapa kali serentak; setiap ikon kini mempunyai id unik (useId) supaya sentiasa dilukis dengan betul",
     ],

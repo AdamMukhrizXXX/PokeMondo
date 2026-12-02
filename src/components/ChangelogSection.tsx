@@ -22,7 +22,10 @@ const ENTRIES: Entry[] = [
       "Halaman baharu Download Resource Muzik (Online) di /muzik-sumber — semua 201 lagu OST boleh dimuat turun satu persatu (satu muat turun aktif pada satu masa, bar kemajuan %/saiz masa-nyata) dan disimpan kekal dalam pelayar (IndexedDB)",
       "Semua muzik OST kini menjadi Download Resource — lagu hanya boleh diputar selepas sumbernya dimuat turun; kalau tiada resource download, tiada muzik yang keluar atau diputar (pemain kekal senyap dan memaparkan peringatan)",
       "Pustaka Muzik menunjukkan status setiap lagu OST: Sedia (boleh main terus) atau butang Muat Turun yang memaut ke halaman sumber; lagu import anda tetap boleh dimain seperti biasa",
-      "Ringkasan storan ({n}/{t} lagu · MB/GB) + padam sumber satu persatu; menu samping baharu “Sumber Muzik” (diterjemah 20 bahasa)",
+      "Menu samping baharu “Sumber Muzik” (diterjemah 20 bahasa)",
+      "ChatAI baharu P0keXC0D3 dalam halaman PokeX (tab khas) — jurutera kod penuh-stack untuk menulis kod Backend, Frontend dan lain-lain melalui API xKiro, model stealth/big-pickle",
+      "Butang Preview Web dalam P0keXC0D3 — prapapar kod web terus dalam pop up sand-boxed (iframe selamat) atau buka dalam tab baharu, dengan prapapar ikut mesej",
+      "Pembaikan teliti ikon PokeX yang kadang-kadang hilang — punca: id gradien SVG pendua apabila ikon dirender beberapa kali serentak; setiap ikon kini mempunyai id unik (useId) supaya sentiasa dilukis dengan betul",
     ],
   },
   {

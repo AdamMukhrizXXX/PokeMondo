@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { BasicPokemon } from "../lib/pokemon";
 import {
   askAi,
@@ -18,6 +18,7 @@ import {
 import { playUiSfx } from "../lib/sound";
 import { useT } from "../lib/i18n";
 import { pokexClosedNow, pokexDaysLeft, pokexReopenDate } from "../lib/pokex-status";
+import PokeXCode from "./PokeXCode";
 
 type Msg = {
   role: "user" | "assistant";
@@ -37,6 +38,12 @@ const PRESETS = [
 ] as const;
 
 function XMark({ size = 28, className = "" }: { size?: number; className?: string }) {
+  // Setiap salinan ikon perlu id gradien SVG unik — id pendua (pm-x-a/pm-x-b) menyebabkan
+  // pelayar selesaikan url(#id) ke salinan pertama dalam DOM; jika salinan itu di dalam
+  // subtree display:none, gradien gagal dilukis dan ikon "hilang" bergantung tab/keadaan.
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const gidA = `pm-x-a-${uid}`;
+  const gidB = `pm-x-b-${uid}`;
   return (
     <svg
       width={size}
@@ -47,25 +54,25 @@ function XMark({ size = 28, className = "" }: { size?: number; className?: strin
       aria-hidden
     >
       <defs>
-        <linearGradient id="pm-x-a" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={gidA} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#2dd4bf" />
           <stop offset="1" stopColor="#0ea5e9" />
         </linearGradient>
-        <linearGradient id="pm-x-b" x1="1" y1="0" x2="0" y2="1">
+        <linearGradient id={gidB} x1="1" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffc531" />
           <stop offset="1" stopColor="#ff9800" />
         </linearGradient>
       </defs>
       <path
         d="M19 4.5C14.5 9 8 15 4.8 19.2c2.6 1.8 5.6 1.6 7.7.4"
-        stroke="url(#pm-x-b)"
+        stroke={`url(#${gidB})`}
         strokeWidth="3"
         strokeLinecap="round"
         fill="none"
       />
       <path
         d="M5 4.5C8.5 10.5 13.5 16.5 19 19.5"
-        stroke="url(#pm-x-a)"
+        stroke={`url(#${gidA})`}
         strokeWidth="3"
         strokeLinecap="round"
         fill="none"
@@ -103,7 +110,7 @@ function renderRich(text: string): React.ReactNode[] {
 }
 
 export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
-  const [tab, setTab] = useState<"chat" | "tetapan">("chat");
+  const [tab, setTab] = useState<"chat" | "code" | "tetapan">("chat");
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -384,22 +391,26 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
       </div>
 
       <div className="anim-rise mt-6 flex shrink-0 gap-1.5 rounded-full border border-outline-variant/70 bg-surface-low/85 p-1 shadow-e1 backdrop-blur-md sm:w-fit" style={{ animationDelay: "0.12s" }}>
-        {(["Sembang", "Tetapan"] as const).map((lbl) => (
-          <button
-            key={lbl}
-            type="button"
-            data-sfx="click"
-            onClick={() => setTab(lbl === "Sembang" ? "chat" : "tetapan")}
-            aria-pressed={lbl === "Sembang" ? tab === "chat" : tab === "tetapan"}
-            className={`h-9 flex-1 rounded-full px-6 font-display text-xs font-bold transition-colors sm:flex-none ${
-              (lbl === "Sembang" ? tab === "chat" : tab === "tetapan")
-                ? "bg-primary text-on-primary shadow-e1"
-                : "text-on-surface-variant hover:bg-surface-container"
-            }`}
-          >
-            {lbl === "Sembang" ? tr("px.chat") : tr("px.set")}
-          </button>
-        ))}
+        {(["Sembang", "P0keXC0D3", "Tetapan"] as const).map((lbl) => {
+          const active =
+            lbl === "Sembang" ? tab === "chat" : lbl === "P0keXC0D3" ? tab === "code" : tab === "tetapan";
+          return (
+            <button
+              key={lbl}
+              type="button"
+              data-sfx="click"
+              onClick={() => setTab(lbl === "Sembang" ? "chat" : lbl === "P0keXC0D3" ? "code" : "tetapan")}
+              aria-pressed={active}
+              className={`h-9 flex-1 rounded-full px-4 font-display text-xs font-bold transition-colors sm:flex-none sm:px-6 ${
+                active
+                  ? "bg-primary text-on-primary shadow-e1"
+                  : "text-on-surface-variant hover:bg-surface-container"
+              }`}
+            >
+              {lbl === "Sembang" ? tr("px.chat") : lbl === "P0keXC0D3" ? lbl : tr("px.set")}
+            </button>
+          );
+        })}
       </div>
 
       {tab === "tetapan" ? (
@@ -529,6 +540,8 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             </a>
           </p>
         </div>
+      ) : tab === "code" ? (
+        <PokeXCode />
       ) : (
         <div
           className="pokex-spotlight anim-rise mt-4 flex min-h-[26rem] flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3"

@@ -180,7 +180,7 @@ export default function PokeXCode() {
 
   return (
     <div
-      className="pokex-spotlight anim-rise mt-4 flex flex-col rounded-[1.75rem] border border-outline-variant shadow-e3 sm:flex-1"
+      className="pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3"
       style={{ background: "var(--md-surface-container-low)", animationDelay: "0.18s" }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -261,7 +261,7 @@ export default function PokeXCode() {
       </div>
 
       {/* Sembang */}
-      <div ref={scrollRef} className="pokex-scroll flex-1 overflow-y-auto px-5 py-4" style={{ minHeight: "42svh", maxHeight: "56svh" }}>
+      <div ref={scrollRef} className="pokex-scroll min-h-0 flex-1 overflow-y-auto px-5 py-4">
         {!msgs.length && !live && (
           <div className="anim-rise mx-auto max-w-lg py-6 text-center">
             <p className="text-sm leading-relaxed text-on-surface-variant">

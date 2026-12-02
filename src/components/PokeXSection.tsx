@@ -336,7 +336,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
   return (
     <section
       aria-label="PokeX — analisis Pokémon dengan AI"
-      className="relative mx-auto flex min-h-svh w-full max-w-5xl flex-col px-5 pb-10 pt-24 sm:px-8"
+      className="relative mx-auto flex h-svh w-full max-w-6xl flex-col overflow-hidden px-5 pb-6 pt-20 sm:px-8"
     >
       <span
         aria-hidden
@@ -374,7 +374,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
       </div>
 
       <div
-        className="anim-rise mt-3 flex flex-wrap items-center gap-2"
+        className="anim-rise mt-2.5 flex flex-wrap items-center gap-2"
         style={{ animationDelay: "0.09s" }}
       >
         <span className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/70 bg-surface-container/70 px-3 py-1 text-[11px] font-semibold text-on-surface-variant">
@@ -391,7 +391,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
         </span>
       </div>
 
-      <div className="anim-rise mt-6 flex shrink-0 gap-1.5 rounded-full border border-outline-variant/70 bg-surface-low/85 p-1 shadow-e1 backdrop-blur-md sm:w-fit" style={{ animationDelay: "0.12s" }}>
+      <div className="anim-rise mt-4 flex shrink-0 gap-1.5 rounded-full border border-outline-variant/70 bg-surface-low/85 p-1 shadow-e1 backdrop-blur-md sm:w-fit" style={{ animationDelay: "0.12s" }}>
         {(["Sembang", "P0keXC0D3", "Tetapan"] as const).map((lbl) => {
           const active =
             lbl === "Sembang" ? tab === "chat" : lbl === "P0keXC0D3" ? tab === "code" : tab === "tetapan";
@@ -416,7 +416,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
 
       {tab === "tetapan" ? (
         <div
-          className="pokex-spotlight anim-rise mt-4 flex flex-col rounded-[1.75rem] border border-outline-variant p-6 shadow-e3 sm:flex-1"
+          className="pokex-scroll pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto rounded-[1.75rem] border border-outline-variant p-6 shadow-e3"
           style={{ background: "var(--md-surface-container-low)", animationDelay: "0.18s" }}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
@@ -580,7 +580,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
         <PokeXCode />
       ) : (
         <div
-          className="pokex-spotlight anim-rise mt-4 flex min-h-[26rem] flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3"
+          className="pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3"
           style={{ background: "var(--md-surface-container-low)", animationDelay: "0.18s" }}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();

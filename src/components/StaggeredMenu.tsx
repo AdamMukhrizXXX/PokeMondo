@@ -19,6 +19,7 @@ const NAV_ITEMS = [
   { href: "/pokex", k: "nav.pokex" },
   { href: "/muzik", k: "nav.music" },
   { href: "/muzik-sumber", k: "nav.resMusic" },
+  { href: "/ulasan", k: "nav.ulasan" },
   { href: "/api-key", k: "nav.apiKey" },
   { href: "/info", k: "nav.info" },
   { href: "/changelog", k: "nav.changelog" },

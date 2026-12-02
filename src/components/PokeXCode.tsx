@@ -48,6 +48,56 @@ function buildPreviewDoc(text: string): string | null {
   ].join("\n");
 }
 
+// Pecahkan jawapan kepada segmen teks & blok kod untuk dipaparkan dalam kotak hitam.
+type Seg = { type: "text"; text: string } | { type: "code"; lang: string; code: string };
+
+function splitSegments(text: string): Seg[] {
+  const segs: Seg[] = [];
+  const re = /```(\w+)?[ \t]*\n([\s\S]*?)```/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) segs.push({ type: "text", text: text.slice(last, m.index) });
+    segs.push({ type: "code", lang: (m[1] ?? "").toLowerCase(), code: (m[2] ?? "").replace(/\n$/, "") });
+    last = re.lastIndex;
+  }
+  if (last < text.length) segs.push({ type: "text", text: text.slice(last) });
+  return segs;
+}
+
+function CodeBox({ lang, code }: { lang: string; code: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="pkc-codebox my-2">
+      <div className="pkc-codebox-head">
+        <span className="inline-flex items-center gap-1.5">
+          <i aria-hidden className="pkc-codebox-dot" />
+          {lang || "kod"}
+        </span>
+        <button
+          type="button"
+          data-sfx="click"
+          onClick={() => {
+            void navigator.clipboard?.writeText(code).then(
+              () => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1600);
+              },
+              () => {
+                /* abaikan */
+              },
+            );
+          }}
+          className="rounded-full px-2.5 py-0.5 text-[10px] font-bold transition-colors hover:bg-white/10"
+        >
+          {copied ? "Disalin ✓" : "Salin"}
+        </button>
+      </div>
+      <pre className="pkc-codebox-pre">{code}</pre>
+    </div>
+  );
+}
+
 export default function PokeXCode() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -268,7 +318,15 @@ export default function PokeXCode() {
                     : "border border-outline-variant/60 bg-surface-container text-on-surface"
               } ${m.role === "assistant" && !m.error ? "font-mono text-[12.5px]" : ""}`}
             >
-              {m.content}
+              {m.role === "assistant" && !m.error
+                ? splitSegments(m.content).map((seg, j) =>
+                    seg.type === "code" ? (
+                      <CodeBox key={j} lang={seg.lang} code={seg.code} />
+                    ) : (
+                      <span key={j}>{seg.text}</span>
+                    ),
+                  )
+                : m.content}
               {m.role === "assistant" && !m.error && buildPreviewDoc(m.content) && (
                 <div className="mt-2.5">
                   <button
@@ -296,6 +354,47 @@ export default function PokeXCode() {
           <div className="mb-3 flex justify-start">
             <div className="max-w-[88%] rounded-2xl border border-outline-variant/60 bg-surface-container px-4 py-2.5 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap text-on-surface">
               {live || <span className="animate-pulse text-on-surface-variant">P0keXC0D3 sedang menulis kod…</span>}
+            </div>
+          </div>
+        )}
+        {/* Auto-detect Preview Web — dikesan secara semulajadi selepas jawapan selesai */}
+        {lastPreview && !busy && (
+          <div className="anim-rise mx-auto mb-4 w-full max-w-2xl px-1">
+            <div className="pkc-autopreview overflow-hidden rounded-2xl">
+              <div className="flex items-center gap-2 border-b border-white/10 bg-black/60 px-3.5 py-2">
+                <span aria-hidden className="inline-flex items-center gap-1.5 font-display text-[11px] font-bold text-white">
+                  <i aria-hidden className="pkc-autopreview-dot" />
+                  Preview Web dikesan secara automatik
+                </span>
+                <div className="ml-auto flex gap-1.5">
+                  <button
+                    type="button"
+                    data-sfx="click"
+                    onClick={() => {
+                      setPreview(lastPreview);
+                      setOpenPreview(true);
+                    }}
+                    className="rounded-full px-3 py-1 font-display text-[10px] font-bold text-white transition-transform active:scale-95"
+                    style={{ background: "linear-gradient(120deg, #a855f7, #6366f1)" }}
+                  >
+                    Buka penuh
+                  </button>
+                  <button
+                    type="button"
+                    data-sfx="click"
+                    onClick={() => openBlob(lastPreview)}
+                    className="rounded-full border border-white/20 px-3 py-1 font-display text-[10px] font-bold text-white/90 transition-colors hover:bg-white/10"
+                  >
+                    Tab baharu
+                  </button>
+                </div>
+              </div>
+              <iframe
+                title="Pratonton automatik P0keXC0D3"
+                srcDoc={lastPreview}
+                sandbox="allow-scripts allow-modals allow-popups allow-forms"
+                className="h-56 w-full bg-white"
+              />
             </div>
           </div>
         )}

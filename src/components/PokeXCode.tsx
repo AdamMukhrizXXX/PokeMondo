@@ -180,7 +180,7 @@ export default function PokeXCode() {
 
   return (
     <div
-      className="pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3"
+      className="pokex-spotlight anim-rise mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3 sm:mt-4"
       style={{ background: "var(--md-surface-container-low)", animationDelay: "0.18s" }}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -189,8 +189,8 @@ export default function PokeXCode() {
       }}
     >
       {/* Pengepala */}
-      <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-outline-variant/60 p-5 pb-4">
-        <span aria-hidden className="pkc-orb relative grid size-12 shrink-0 place-items-center rounded-2xl shadow-e1">
+      <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-outline-variant/60 p-3.5 pb-3 sm:p-5 sm:pb-4">
+        <span aria-hidden className="pkc-orb relative grid size-10 shrink-0 place-items-center rounded-2xl shadow-e1 sm:size-12">
           <span className="pkc-halo" />
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none" className="pkc-art">
             <defs>
@@ -250,7 +250,7 @@ export default function PokeXCode() {
             setOpenPreview(true);
           }}
           disabled={!lastPreview}
-          className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-display text-xs font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40"
+          className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 font-display text-[11px] font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40 sm:px-4 sm:py-2 sm:text-xs"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
             <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
@@ -261,9 +261,9 @@ export default function PokeXCode() {
       </div>
 
       {/* Sembang */}
-      <div ref={scrollRef} className="pokex-scroll min-h-0 flex-1 overflow-y-auto px-5 py-4">
+      <div ref={scrollRef} className="pokex-scroll min-h-0 flex-1 overflow-y-auto px-3.5 py-3 sm:px-5 sm:py-4">
         {!msgs.length && !live && (
-          <div className="anim-rise mx-auto max-w-lg py-6 text-center">
+          <div className="anim-rise mx-auto max-w-lg py-4 text-center sm:py-6">
             <p className="text-sm leading-relaxed text-on-surface-variant">
               Saya P0keXC0D3 — hantar permintaan kod dan saya akan tulis kod lengkap yang boleh
               jalan terus. Gunakan butang <b>Preview Web</b> untuk prapapar hasil web secara langsung.
@@ -401,7 +401,7 @@ export default function PokeXCode() {
       </div>
 
       {/* Input */}
-      <div className="shrink-0 border-t border-outline-variant/60 p-4">
+      <div className="shrink-0 border-t border-outline-variant/60 p-3 sm:p-4">
         <div className="flex gap-2">
           <input
             value={input}
@@ -414,14 +414,14 @@ export default function PokeXCode() {
             }}
             placeholder={busy ? "P0keXC0D3 sedang menjawab…" : "Minta P0keXC0D3 tulis kod…"}
             disabled={busy}
-            className="h-11 min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-container px-4 text-sm text-on-surface outline-none placeholder:text-on-surface-variant/70 disabled:opacity-60"
+            className="h-10 min-w-0 flex-1 rounded-full border border-outline-variant bg-surface-container px-4 text-sm text-on-surface outline-none placeholder:text-on-surface-variant/70 disabled:opacity-60 sm:h-11"
           />
           <button
             type="button"
             data-sfx={busy ? undefined : "click"}
             onClick={() => void request(input)}
             disabled={busy || !input.trim()}
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40 sm:size-11"
             aria-label="Hantar"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

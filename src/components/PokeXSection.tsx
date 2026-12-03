@@ -336,7 +336,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
   return (
     <section
       aria-label="PokeX — analisis Pokémon dengan AI"
-      className="relative mx-auto flex h-svh w-full max-w-6xl flex-col overflow-hidden px-5 pb-6 pt-20 sm:px-8"
+      className="relative mx-auto flex h-svh w-full max-w-6xl flex-col overflow-hidden px-3 pb-3 pt-20 sm:px-8 sm:pb-6"
     >
       <span
         aria-hidden
@@ -345,12 +345,12 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
         <XMark size={280} />
       </span>
 
-      <div className="anim-rise flex shrink-0 items-center gap-4" style={{ animationDelay: "0.05s" }}>
+      <div className="anim-rise flex shrink-0 items-center gap-2.5 sm:gap-4" style={{ animationDelay: "0.05s" }}>
         <span
-          className="px-icon relative grid size-14 shrink-0 place-items-center rounded-[1.4rem] shadow-e2"
+          className="px-icon relative grid size-11 shrink-0 place-items-center rounded-[1.4rem] shadow-e2 sm:size-14"
           style={{ background: "linear-gradient(135deg, #0d9488, #0369a1)" }}
         >
-          <XMark size={32} />
+          <XMark size={28} />
           <span aria-hidden className="px-ring" />
           <span aria-hidden className="absolute -right-1 -top-1">
             <svg width="14" height="14" viewBox="0 0 24 24" className="nv-twinkle" aria-hidden>
@@ -359,10 +359,10 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
           </span>
         </span>
         <div>
-          <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-5xl">
             <span className="pokex-gradient-text">PokeX</span>
           </h1>
-          <p className="mt-0.5 text-sm leading-snug text-on-surface-variant">
+          <p className="mt-0.5 text-xs leading-snug text-on-surface-variant sm:text-sm">
             Analisis semua Pokémon dengan AI sebenar — kunci anda sendiri, tanpa pelayan perantara
           </p>
         </div>
@@ -374,7 +374,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
       </div>
 
       <div
-        className="anim-rise mt-2.5 flex flex-wrap items-center gap-2"
+        className="anim-rise mt-2.5 hidden flex-wrap items-center gap-2 sm:flex"
         style={{ animationDelay: "0.09s" }}
       >
         <span className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/70 bg-surface-container/70 px-3 py-1 text-[11px] font-semibold text-on-surface-variant">
@@ -391,7 +391,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
         </span>
       </div>
 
-      <div className="anim-rise mt-4 flex shrink-0 gap-1.5 rounded-full border border-outline-variant/70 bg-surface-low/85 p-1 shadow-e1 backdrop-blur-md sm:w-fit" style={{ animationDelay: "0.12s" }}>
+      <div className="anim-rise mt-3 flex shrink-0 gap-1.5 rounded-full border border-outline-variant/70 bg-surface-low/85 p-1 shadow-e1 backdrop-blur-md sm:mt-4 sm:w-fit" style={{ animationDelay: "0.12s" }}>
         {(["Sembang", "P0keXC0D3", "Tetapan"] as const).map((lbl) => {
           const active =
             lbl === "Sembang" ? tab === "chat" : lbl === "P0keXC0D3" ? tab === "code" : tab === "tetapan";
@@ -416,7 +416,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
 
       {tab === "tetapan" ? (
         <div
-          className="pokex-scroll pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto rounded-[1.75rem] border border-outline-variant p-6 shadow-e3"
+          className="pokex-scroll pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto rounded-[1.75rem] border border-outline-variant p-4 shadow-e3 sm:p-6"
           style={{ background: "var(--md-surface-container-low)", animationDelay: "0.18s" }}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
@@ -580,7 +580,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
         <PokeXCode />
       ) : (
         <div
-          className="pokex-spotlight anim-rise mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3"
+          className="pokex-spotlight anim-rise mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant shadow-e3 sm:mt-4"
           style={{ background: "var(--md-surface-container-low)", animationDelay: "0.18s" }}
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
@@ -588,7 +588,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             e.currentTarget.style.setProperty("--spot-y", `${((e.clientY - r.top) / r.height) * 100}%`);
           }}
         >
-          <div className="flex shrink-0 items-center gap-2.5 border-b border-outline-variant/60 px-5 py-3">
+          <div className="flex shrink-0 items-center gap-2.5 border-b border-outline-variant/60 px-3.5 py-2.5 sm:px-5 sm:py-3">
             <XMark size={18} />
             <p className="font-display text-sm font-extrabold text-on-surface">{tr("px.chatTitle")}</p>
             <span className="ml-auto rounded-full bg-secondary-container px-2.5 py-1 text-[10px] font-bold text-on-secondary-container">
@@ -596,18 +596,18 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             </span>
           </div>
 
-          <div className="px-5 pt-4">
+          <div className="px-3.5 pt-3 sm:px-5 sm:pt-4">
             <button
               type="button"
               data-sfx="click"
               onClick={() => void request("Analisis keseluruhan set 1,025 Pokémon berdasarkan statistik dataset yang diberikan — ringkaskan penemuan utama dalam poin: taburan jenis, taburan generasi, dan gabungan dwi-jenis paling menonjol.")}
               disabled={busy || list.length === 0}
-              className="h-11 w-full rounded-full bg-primary font-display text-sm font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40"
+              className="h-9 w-full rounded-full bg-primary font-display text-xs font-bold text-on-primary shadow-e1 transition-transform active:scale-95 disabled:opacity-40 sm:h-11 sm:text-sm"
             >
               Analisis Semua Pokémon (1,025)
             </button>
 
-            <div className="mt-3 flex items-center gap-2.5 rounded-2xl border border-outline-variant/70 bg-surface-container/60 px-3.5 py-2.5">
+            <div className="mt-2 flex items-center gap-2.5 rounded-2xl border border-outline-variant/70 bg-surface-container/60 px-3.5 py-2 sm:mt-3 sm:py-2.5">
               <button
                 type="button"
                 data-sfx="toggle-on"
@@ -644,8 +644,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
 
           <div
             ref={scrollRef}
-            className="no-scrollbar flex-1 overflow-y-auto px-5 pt-3"
-            style={{ minHeight: "12rem" }}
+            className="no-scrollbar min-h-36 flex-1 overflow-y-auto px-3.5 pt-3 sm:min-h-48 sm:px-5"
           >
             {msgs.length === 0 && !busy && (
               <div className="flex h-full flex-col items-center justify-center gap-2 py-8 text-center">
@@ -788,7 +787,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             )}
           </div>
 
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-5 pb-2 pt-1">
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3.5 pb-1.5 pt-1 sm:px-5 sm:pb-2">
             {PRESETS.map((p) => (
               <button
                 key={p}
@@ -803,7 +802,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
             ))}
           </div>
 
-          <div className="flex items-end gap-2 px-5 pb-5 pt-1">
+          <div className="flex items-end gap-2 px-3 pb-3 pt-1 sm:px-5 sm:pb-5">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -816,7 +815,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
               placeholder="Tanya… cth. jenis terkuat Gen 5?"
               rows={1}
               aria-label="Soalan untuk PokeX"
-              className="max-h-24 min-h-11 flex-1 resize-y rounded-2xl border border-outline-variant bg-surface-container px-4 py-2.5 text-sm text-on-surface outline-none transition-colors focus:border-primary"
+              className="max-h-24 min-h-10 flex-1 resize-y rounded-2xl border border-outline-variant bg-surface-container px-4 py-2.5 text-sm text-on-surface outline-none transition-colors focus:border-primary sm:min-h-11"
             />
             <button
               type="button"
@@ -824,7 +823,7 @@ export default function PokeXSection({ list }: { list: BasicPokemon[] }) {
               onClick={() => void request(input.trim())}
               disabled={busy || input.trim().length === 0}
               aria-label={tr("px.send")}
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-on-primary transition-transform active:scale-90 disabled:opacity-40"
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-on-primary transition-transform active:scale-90 disabled:opacity-40 sm:size-11"
             >
               <svg
                 width="18"

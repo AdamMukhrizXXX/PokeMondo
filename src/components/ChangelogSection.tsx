@@ -23,6 +23,7 @@ const ENTRIES: Entry[] = [
       "Susun atur responsif penuh halaman PokeX & PokeXCode — kepala halaman, cip, butang Analisis, kad Pro Thinking, bar cadangan, kotak mesej, komposer dan kad Tetapan menyesuaikan saiz & jarak secara automatik mengikut skrin (kecil hingga besar)",
       "P0keXC0D3 turut responsif — pengepala, butang Preview Web, kotak kod hitam, panel Auto-detect Preview Web dan pop up prapapar dibaiki untuk skrin kecil supaya tulisan sentiasa jelas dan boleh dibaca",
       "Kawasan sembang kini mempunyai ketinggian minimum yang berbeza mengikut peranti (144px pada telefon, 192px pada skrin besar) supaya mesej sentiasa mempunyai ruang yang cukup",
+      "Halaman Utama (Home) kini Parallax Scrolling — hero, Pikachu, bar marquee, tajuk generasi dan kad Terokai bergerak pada kelajuan berbeza berlapis untuk rasa kedalaman 3D, dengan 5 sprite Pokémon hanyut berlapis di latar belakang; menghormati prefers-reduced-motion dan kekal lancar (transform + rAF sahaja)",
       "Changelog dibersihkan — hanya v1.2.6 (terkini) dan v1.2.5 dipaparkan",
     ],
   },

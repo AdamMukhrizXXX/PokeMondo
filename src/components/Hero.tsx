@@ -5,6 +5,7 @@ import { artworkUrl, pixelUrl, useCountUp } from "../lib/pokemon";
 import { useT } from "../lib/i18n";
 import { useRipple } from "../components/Ripple";
 import { useMagnet } from "../lib/motion";
+import Parallax from "./Parallax";
 
 function BlurWords({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
@@ -45,6 +46,7 @@ function MarqueeRow() {
   const ids = [1, 4, 7, 25, 133, 143, 150, 94, 131, 6, 9, 3, 149, 39, 68, 65, 130, 59];
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-6 overflow-hidden opacity-25 md:opacity-35">
+      <Parallax speed={-0.06}>
       <div className="flex w-max animate-[marquee_38s_linear_infinite] items-end gap-10 will-change-transform">
         {[...ids, ...ids].map((id, i) => (
           <img
@@ -58,6 +60,7 @@ function MarqueeRow() {
           />
         ))}
       </div>
+      </Parallax>
     </div>
   );
 }
@@ -115,15 +118,20 @@ export default function Hero({
       id="rumah"
       className="relative flex min-h-svh flex-col justify-center overflow-hidden px-5 pt-14 sm:px-8 lg:px-16"
     >
-      <img
-        src={artworkUrl(25)}
-        alt="Pikachu"
-        width={300}
-        height={300}
-        className="anim-float pointer-events-none absolute right-[4%] top-[16%] z-10 hidden w-40 select-none drop-shadow-xl lg:block xl:w-52"
-      />
+      <Parallax
+        speed={0.32}
+        className="pointer-events-none absolute right-[4%] top-[16%] z-10 hidden w-40 select-none lg:block xl:w-52"
+      >
+        <img
+          src={artworkUrl(25)}
+          alt="Pikachu"
+          width={300}
+          height={300}
+          className="anim-float w-full drop-shadow-xl"
+        />
+      </Parallax>
 
-      <div className="relative z-20 mx-auto w-full max-w-6xl">
+      <Parallax speed={0.12} fade className="relative z-20 mx-auto w-full max-w-6xl">
         <p
           className="shiny-text anim-rise mb-5 inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-low/80 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-widest backdrop-blur-md"
           style={{ animationDelay: "0s" }}
@@ -239,7 +247,7 @@ export default function Hero({
               ))}
           </div>
         </div>
-      </div>
+      </Parallax>
 
       <MarqueeRow />
 

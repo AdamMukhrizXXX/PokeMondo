@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePokedexData } from "../lib/pokedex-context";
 import { useT } from "../lib/i18n";
+import { pixelUrl } from "../lib/pokemon";
+import Parallax from "./Parallax";
 import Hero from "./Hero";
 import ScrubGallery from "./ScrubGallery";
 import RandomDuo from "./RandomDuo";
@@ -47,6 +49,34 @@ const QUICK_LINKS = [
   },
 ];
 
+/* Latar parallax berlapis — sprite Pokémon hanyut pada kelajuan berbeza semasa tatalan */
+const PARALLAX_SPRITES = [
+  { id: 6, cls: "left-[5%] top-[34%] size-16 opacity-[0.12] sm:size-24", speed: 0.35 },
+  { id: 149, cls: "right-[9%] top-[10%] size-14 opacity-[0.10] sm:size-20", speed: 0.5 },
+  { id: 133, cls: "left-[15%] top-[64%] size-12 opacity-[0.10] sm:size-16", speed: 0.25 },
+  { id: 131, cls: "right-[21%] top-[48%] size-16 opacity-[0.08] sm:size-24", speed: 0.65 },
+  { id: 391, cls: "left-[44%] top-[80%] size-14 opacity-[0.10] sm:size-20", speed: 0.45 },
+] as const;
+
+function ParallaxBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      {PARALLAX_SPRITES.map((s) => (
+        <Parallax key={s.id} speed={s.speed} className={`absolute ${s.cls}`}>
+          <img
+            src={pixelUrl(s.id)}
+            alt=""
+            width={96}
+            height={96}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        </Parallax>
+      ))}
+    </div>
+  );
+}
+
 export default function RumahContent() {
   const t = useT();
   const { list } = usePokedexData();
@@ -59,7 +89,8 @@ export default function RumahContent() {
   }, [query, router]);
 
   return (
-    <>
+    <div className="relative">
+      <ParallaxBackdrop />
       <Hero
         query={query}
         onQueryChange={setQuery}
@@ -70,6 +101,7 @@ export default function RumahContent() {
       <ScrubGallery />
 
       <section aria-label="Terokai laman" className="px-5 pb-20 sm:px-8 lg:px-16">
+        <Parallax speed={-0.05}>
         <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {QUICK_LINKS.map((item, i) => (
             <Link
@@ -208,9 +240,10 @@ export default function RumahContent() {
             </Link>
           ))}
         </div>
+        </Parallax>
       </section>
 
       <RandomDuo list={list} />
-    </>
+    </div>
   );
 }

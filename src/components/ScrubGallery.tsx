@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { artworkUrl, paddedId, TYPE_COLORS, type PokemonType } from "../lib/pokemon";
 import { RevealWords } from "./Reveal";
+import Parallax from "./Parallax";
 
 const GENS = [
   { numeral: "I", region: "Kanto", range: [1, 151], idol: 1, accent: "fire" },
@@ -204,14 +205,14 @@ export default function ScrubGallery() {
       id="galeri"
       className="relative overflow-hidden py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
+      <Parallax speed={0.15} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
         <p className="font-display text-sm font-bold uppercase tracking-[0.25em] text-primary">
           <RevealWords text="Jelajah ikut generasi" />
         </p>
         <h2 className="mt-1 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
           <RevealWords text="Sembilan Generasi" />
         </h2>
-      </div>
+      </Parallax>
 
       <div className="mt-12 flex flex-col gap-7">
         <VelocityRow items={ROW_A} />
